@@ -2,6 +2,38 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [1.1.0](https://github.com/sravioli/warden.wz/compare/d998b537d4919bca46171dba7b3a78bfad10f5fd..1.1.0) - 2026-11-30
+#### Features
+- (**schema**) add a drop_invalid option to safe_parse - ([07115f3](https://github.com/sravioli/warden.wz/commit/07115f3311d29a95ec27bad29140f1385e6acbfd)) - sravioli
+#### Bug Fixes
+- (**compile**) check length when both min and max are set - ([167ccd2](https://github.com/sravioli/warden.wz/commit/167ccd2108292bd35afb02cb4ca9de94f0442790)) - sravioli
+#### Documentation
+- (**contributing**) document the signed-commit requirement - ([ae088c0](https://github.com/sravioli/warden.wz/commit/ae088c0b63f6e3f1d38daad70279c6dfe7abf039)) - sravioli
+- (**contributing**) unify guides and templates - ([d998b53](https://github.com/sravioli/warden.wz/commit/d998b537d4919bca46171dba7b3a78bfad10f5fd)) - sravioli
+- (**readme**) align the safe_parse options table - ([919e7b3](https://github.com/sravioli/warden.wz/commit/919e7b3ddad659370d93a25ffc7598344d196f6d)) - sravioli
+- (**readme**) unify badge style and add release badge - ([cc58318](https://github.com/sravioli/warden.wz/commit/cc583187d78cebb7f4eb4fbb1bada5b069026376)) - sravioli
+- add minit.lua for reproducing bugs - ([a1b6f5f](https://github.com/sravioli/warden.wz/commit/a1b6f5fedf81527f19a92fd1ed67f9c3cae0c158)) - sravioli
+- document working-tree local checkout setup - ([8da724d](https://github.com/sravioli/warden.wz/commit/8da724daceb6c92a85c1d9c988865a77828b6dae)) - sravioli
+#### Tests
+- cover the assert options, compile, logger, types and result paths - ([daa2f23](https://github.com/sravioli/warden.wz/commit/daa2f23f274e67a04fd17af9cea68e5dfb68989a)) - sravioli
+#### Continuous Integration
+- install selene from its release binary - ([6a1def1](https://github.com/sravioli/warden.wz/commit/6a1def14ef79a6f616bded99c9662dd7bc875c14)) - sravioli
+- pass the release tag to the shell through env - ([0f386c7](https://github.com/sravioli/warden.wz/commit/0f386c77d7895983fc10c408be810b63b28eb995)) - sravioli
+- release from the pushed tag and use cocogitto-action v4 - ([1851a2c](https://github.com/sravioli/warden.wz/commit/1851a2c5ce5f89148d0e16b069b2794520dc347f)) - sravioli
+- count only the plugin's own files in coverage - ([545412c](https://github.com/sravioli/warden.wz/commit/545412ccc18bcfb7acd6c4f0cf81414c5d6a645a)) - sravioli
+- build the API reference from a majority of three LuaLS runs - ([d5f8b97](https://github.com/sravioli/warden.wz/commit/d5f8b971b3a35d8c3bdf6584975d34ad6041e179)) - sravioli
+- update the actions to the versions Dependabot proposed - ([170f832](https://github.com/sravioli/warden.wz/commit/170f83244a0449b454a2ceb00633258724ba8ca5)) - sravioli
+- pin StyLua to 2.6.0 - ([a1071af](https://github.com/sravioli/warden.wz/commit/a1071afc37b7f4fbeea419be37de42afd7a79b97)) - sravioli
+- fix the flaky API check and the EditorConfig rate limit - ([a90041f](https://github.com/sravioli/warden.wz/commit/a90041f0a98b6d1914567c04dab6e2c873068fd8)) - sravioli
+- bump the actions group with 7 updates (#2) - ([7b162bf](https://github.com/sravioli/warden.wz/commit/7b162bf1984c3751c8e220cbeb6de0238d8e2a7a)) - [@sravioli](https://github.com/sravioli)
+- bump the actions group with 7 updates - ([aa21060](https://github.com/sravioli/warden.wz/commit/aa2106088abf22a532cdafb0b920fd465ee43bb6)) - dependabot[bot]
+#### Refactoring
+- (**assert**) make cache_type_checks a no-op - ([976d44c](https://github.com/sravioli/warden.wz/commit/976d44cfb2470fda399a6229b02a099b3613f75e)) - sravioli
+#### Style
+- (**assert**) drop the unused self from _get_type - ([cfbb477](https://github.com/sravioli/warden.wz/commit/cfbb477780d1dc148e08e2c58e37279ca5676672)) - sravioli
+
+- - -
+
 ## [1.0.1](https://github.com/sravioli/warden.wz/compare/051e2679ff0a4613924a0e935e29dcd0e8e6aa7c..1.0.1) - 2026-11-15
 #### Performance Improvements
 - (**bootstrap**) reuse shared plugin snapshot - ([e08a8e3](https://github.com/sravioli/warden.wz/commit/e08a8e38b8157df09581afd089d9b3dde43692c2)) - sravioli
