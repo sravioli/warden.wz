@@ -51,6 +51,12 @@ end
 ---@return table
 function M:that(value)
   local holder = { value = value, parent = self }
+  -- The proxy closure below adds a stack frame: report one level higher.
+  local parent = setmetatable({
+    _check = function(_, condition, message, level, group)
+      return self:_check(condition, message, (level or 2) + 1, group)
+    end,
+  }, { __index = self })
 
   setmetatable(holder, {
     __index = function(t, key)
@@ -62,7 +68,7 @@ function M:that(value)
         or key == "nul"
         or key == "cmp"
       then
-        local proxy = setmetatable({ _value = value, _parent = self, _group = key }, {
+        local proxy = setmetatable({ _value = value, _parent = parent, _group = key }, {
           __index = function(p, method)
             return function(_, ...)
               M["_" .. key][method](p, p._value, ...)
@@ -183,7 +189,7 @@ function M:_check(condition, message, level, group)
     end
 
     if self._config.strict_mode then
-      error(err.message, level + 1)
+      error(err.message, level)
     end
 
     if self._accumulate then

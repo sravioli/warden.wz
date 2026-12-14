@@ -265,4 +265,24 @@ describe("warden.assert checks", function()
     assert.are.equal(0, a:count())
     assert.is_nil(a:that(1).missing)
   end)
+
+  it("reports the caller's line in strict mode and through that()", function()
+    local here = debug.getinfo(1, "S").short_src
+    local strict = new { strict_mode = true }
+    local function line_of(fn)
+      local _, err = pcall(fn)
+      return tonumber(tostring(err):match(here:gsub("%p", "%%%0") .. ":(%d+):"))
+    end
+    local l1 = debug.getinfo(1, "l").currentline + 2
+    local got1 = line_of(function()
+      strict.num:positive(-1)
+    end)
+    local plain = new { accumulate = false }
+    local l2 = debug.getinfo(1, "l").currentline + 2
+    local got2 = line_of(function()
+      plain:that(-1).num:positive()
+    end)
+    assert.are.equal(l1, got1)
+    assert.are.equal(l2, got2)
+  end)
 end)
