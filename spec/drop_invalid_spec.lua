@@ -49,4 +49,34 @@ describe("safe_parse drop_invalid", function()
     assert.same({}, result.dropped)
     assert.is_nil(result.input)
   end)
+
+  it("drops a bad middle array item and keeps the list contiguous", function()
+    local list_schema = warden.object {
+      list = warden.array(warden.string()):optional(),
+      name = warden.string():optional(),
+    }
+    local result = list_schema:safe_parse(
+      { list = { "a", 1, "c", 2, "e" }, name = "me" },
+      { drop_invalid = true }
+    )
+    assert.is_true(result.ok)
+    assert.same({ "a", "c", "e" }, result.value.list)
+    assert.same({ "a", "c", "e" }, result.input.list)
+    assert.equal("me", result.value.name)
+    assert.equal(2, #result.dropped)
+    assert.equal("list[2]", result.dropped[1].path_text)
+    assert.equal("list[4]", result.dropped[2].path_text)
+  end)
+
+  it("drops a bad field inside a list item without shifting the list", function()
+    local list_schema = warden.object {
+      items = warden.array(warden.object { id = warden.string(), n = warden.number():optional() }),
+    }
+    local result = list_schema:safe_parse(
+      { items = { { id = "a" }, { id = "b", n = "x" }, 3 } },
+      { drop_invalid = true }
+    )
+    assert.is_true(result.ok)
+    assert.same({ { id = "a" }, { id = "b" } }, result.value.items)
+  end)
 end)

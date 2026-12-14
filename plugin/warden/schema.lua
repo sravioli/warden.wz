@@ -515,6 +515,8 @@ end
 
 ---Return `t` without the value at `path`. Only the tables along the path are
 ---copied, so every other table keeps its identity and the input is untouched.
+---An item of a sequence is removed with `table.remove`, so the list stays
+---contiguous and later items move down one index.
 ---@param t any
 ---@param path any[]
 ---@param i? integer
@@ -539,7 +541,11 @@ local function without(t, path, i)
   for k, v in pairs(t) do
     copy[k] = v
   end
-  copy[key] = child
+  if i == #path and type(key) == "number" and key % 1 == 0 and key >= 1 and key <= #copy then
+    table.remove(copy, key)
+  else
+    copy[key] = child
+  end
   return copy, true
 end
 
@@ -559,6 +565,7 @@ end
 ---With `options.drop_invalid`, every value that fails is removed and the rest
 ---parsed again, so one typo does not discard all options. `result.dropped`
 ---lists the removed issues and `result.input` is the input without them.
+---A failing list item is removed and the later items move down one index.
 ---@param value any
 ---@param options? table
 ---@return Warden.Result
@@ -577,8 +584,10 @@ function M:safe_parse(value, options)
     if parsed.ok then
       break
     end
-    local removed = false
-    for i = 1, #parsed.issues do
+    local removed, first = false, #dropped + 1
+    -- Last issue first: removing a list item moves the later items down, and
+    -- issues for one list come in ascending index order.
+    for i = #parsed.issues, 1, -1 do
       local item = parsed.issues[i]
       local next_input, did = without(input, item.path)
       if did then

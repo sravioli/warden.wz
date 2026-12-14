@@ -928,6 +928,7 @@ Validate `value` without throwing.
 With `options.drop_invalid`, every value that fails is removed and the rest
 parsed again, so one typo does not discard all options. `result.dropped`
 lists the removed issues and `result.input` is the input without them.
+A failing list item is removed and the later items move down one index.
 
 **Parameters:**
 
