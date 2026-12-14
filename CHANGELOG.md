@@ -2,6 +2,16 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [1.1.1](https://github.com/sravioli/warden.wz/compare/485b300f86252ca1800c132a525fd15785df146c..1.1.1) - 2026-12-14
+#### Bug Fixes
+- (**assert**) report the caller's line in strict mode and through that() - ([9a0c53c](https://github.com/sravioli/warden.wz/commit/9a0c53c080dc80ff21ad02a281badcfb88f08e94)) - sravioli
+- (**schema**) let a default not conflict with the key the user chose - ([cf8939b](https://github.com/sravioli/warden.wz/commit/cf8939b1a3f7b4c97dbb7f9e15a3299bb4472d3d)) - sravioli
+- (**schema**) remove a failing list item in drop_invalid - ([485b300](https://github.com/sravioli/warden.wz/commit/485b300f86252ca1800c132a525fd15785df146c)) - sravioli
+#### Continuous Integration
+- pin release actions to commit SHAs - ([a4476c6](https://github.com/sravioli/warden.wz/commit/a4476c61e148b7e43482556af340c15c5e4cf2a8)) - sravioli
+
+- - -
+
 ## [1.1.0](https://github.com/sravioli/warden.wz/compare/d998b537d4919bca46171dba7b3a78bfad10f5fd..1.1.0) - 2026-11-30
 #### Features
 - (**schema**) add a drop_invalid option to safe_parse - ([07115f3](https://github.com/sravioli/warden.wz/commit/07115f3311d29a95ec27bad29140f1385e6acbfd)) - sravioli
