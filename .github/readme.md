@@ -20,9 +20,9 @@ input produces a report or raises an error.
 
 ### Requirements
 
-Requires **WezTerm [`20230320-124340-559cb7b0`](https://wezterm.org/config/lua/wezterm.plugin/require.html)
-or newer** and Git. No other plugins, special fonts, or validation tools
-are required.
+Warden requires **WezTerm [`20230320-124340-559cb7b0`](https://wezterm.org/config/lua/wezterm.plugin/require.html)
+or newer** and Git. You need no other plugins, special fonts, or validation
+tools.
 
 ### Install and run
 
@@ -82,9 +82,9 @@ result:log { detailed = true }
 ```
 
 Relationship rules run after defaults, so defaulted values count as present.
-The exceptions are `mutually_exclusive` and `exactly_one_of`: they count only
-keys given in the input (`exactly_one_of` falls back to defaults when none of
-its keys is given), so a default never conflicts with the key the user chose.
+The exceptions are `mutually_exclusive` and `exactly_one_of`. They count only
+keys from the input, so a default never conflicts with the key the user chose.
+When the input has none of its keys, `exactly_one_of` uses the defaults.
 `:when(field, expected, { required = {...}, forbidden = {...} })` uses
 equality against the parsed field value, not a predicate.
 
@@ -128,7 +128,7 @@ result:log { detailed = true }
 | Option         | Type                                  | Default  | Description                                                                                                                         |
 | -------------- | ------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `unknown`      | `"keep"\|"warn"\|"error"\|"strip"`    | `"warn"` | Parse option: keep silently, warn and keep, fail, or remove unknown object keys. A schema's `:unknown` wins.                        |
-| `drop_invalid` | `boolean`                             | `false`  | Parse option: remove each failing value and parse the rest again. `result.dropped` lists them; `result.input` is the cleaned input. |
+| `drop_invalid` | `boolean`                             | `false`  | Parse option: remove each failing value and parse the rest again. `result.dropped` lists them. `result.input` is the cleaned input. |
 | `detailed`     | `boolean`                             | `false`  | `result:log` option: emit one expanded report instead of one compact line per issue.                                                |
 | `error`        | `fun(message: string)`                | `nil`    | Error callback on the table passed directly to `result:log`. Called without `self`.                                                 |
 | `warn`         | `fun(message: string)`                | `nil`    | Warning callback on the same table. Called without `self`.                                                                          |
@@ -161,8 +161,9 @@ Pass these to `warden.assert.new`. They do not configure schemas.
 
 ### Behavior and precedence
 
-Fields are required unless optional or defaulted. Warden copies table defaults
-and calls default functions for missing values, then validates the result.
+A field is required unless it is optional or has a default. Warden copies
+table defaults and calls default functions for missing values, then validates
+the result.
 It copies input rather than changing it and does not merge an external defaults
 table with user data.
 
