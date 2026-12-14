@@ -82,6 +82,9 @@ result:log { detailed = true }
 ```
 
 Relationship rules run after defaults, so defaulted values count as present.
+The exceptions are `mutually_exclusive` and `exactly_one_of`: they count only
+keys given in the input (`exactly_one_of` falls back to defaults when none of
+its keys is given), so a default never conflicts with the key the user chose.
 `:when(field, expected, { required = {...}, forbidden = {...} })` uses
 equality against the parsed field value, not a predicate.
 

@@ -680,4 +680,28 @@ describe("warden schemas", function()
     assert.matches("option 2", formatted, 1, true)
     assert.matches("Expected value >= 1", formatted, 1, true)
   end)
+
+  describe("object rules and defaults", function()
+    it("does not count a default-filled key as given", function()
+      local s = warden
+        .object({
+          m = warden.enum({ "a", "b" }):default "a",
+          p = warden.string():optional(),
+        })
+        :mutually_exclusive { "m", "p" }
+      assert.is_true(s:safe_parse({ p = "x" }).ok)
+      assert.is_false(s:safe_parse({ m = "b", p = "x" }).ok)
+    end)
+
+    it("exactly_one_of accepts a given key next to a defaulted one", function()
+      local s = warden
+        .object({
+          m = warden.string():default "a",
+          p = warden.string():optional(),
+        })
+        :exactly_one_of { "m", "p" }
+      assert.is_true(s:safe_parse({ p = "x" }).ok)
+      assert.is_true(s:safe_parse({}).ok)
+    end)
+  end)
 end)

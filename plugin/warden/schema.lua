@@ -395,9 +395,16 @@ local function run_checks(self, ctx, path, parsed, start_issues)
   end
 end
 
-local function run_object_rules(self, ctx, path, parsed, start_issues)
+---Key rules see the parsed value, defaults included, except where a default
+---the user cannot remove would make the rule unsatisfiable:
+---`mutually_exclusive` and `exactly_one_of` (unless no listed key was given)
+---count only keys present in the input.
+local function run_object_rules(self, ctx, path, parsed, start_issues, input)
   if #ctx.issues > start_issues or #self._object_rules == 0 or type(parsed) ~= "table" then
     return
+  end
+  if type(input) ~= "table" then
+    input = parsed
   end
 
   for i = 1, #self._object_rules do
@@ -415,7 +422,7 @@ local function run_object_rules(self, ctx, path, parsed, start_issues)
         })
       end
     elseif rule.kind == "mutually_exclusive" then
-      local present = present_keys(parsed, rule.keys)
+      local present = present_keys(input, rule.keys)
       if #present > 1 then
         add_issue(ctx, "error", {
           code = "mutually_exclusive",
@@ -426,7 +433,10 @@ local function run_object_rules(self, ctx, path, parsed, start_issues)
         })
       end
     elseif rule.kind == "exactly_one_of" then
-      local present = present_keys(parsed, rule.keys)
+      local present = present_keys(input, rule.keys)
+      if #present == 0 then
+        present = present_keys(parsed, rule.keys)
+      end
       if #present ~= 1 then
         add_issue(ctx, "error", {
           code = "exactly_one_of",
@@ -506,7 +516,7 @@ function M:_parse(value, ctx, path, present)
   local start_warnings = #ctx.warnings
   local parsed = self._validator(self, value, ctx, path)
   run_checks(self, ctx, path, parsed, start_issues)
-  run_object_rules(self, ctx, path, parsed, start_issues)
+  run_object_rules(self, ctx, path, parsed, start_issues, value)
   describe_new(ctx.issues, start_issues, self._description)
   describe_new(ctx.warnings, start_warnings, self._description)
 
@@ -592,7 +602,7 @@ function M:safe_parse(value, options)
       local next_input, did = without(input, item.path)
       if did then
         input, removed = next_input, true
-        dropped[#dropped + 1] = item
+        table.insert(dropped, first, item)
       end
     end
     if not removed then
